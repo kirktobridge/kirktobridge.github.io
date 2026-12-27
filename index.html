@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kirktobridge</title>
+<meta name="description" content="A board game, a calendar and some pirates: things made by kirktobridge.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="kirktobridge">
+<meta property="og:description" content="A board game, a calendar and some pirates.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kirktobridge.github.io/">
+<meta property="og:image" content="https://kirktobridge.github.io/assets/openblokus-board.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Cpath d='M4 28V16A12 12 0 0 1 16 4h12v7H18a4 4 0 0 0-4 4v13z' fill='%23f90'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/lcars.css">
+<script>
+// Runs before first paint so the page never flashes the wrong look.
+(function (root) {
+  var saved = null;
+  try { saved = localStorage.getItem('crt'); } catch (e) {}
+  root.classList.add('js');
+  if (saved ? saved === 'on' : !matchMedia('(prefers-contrast: more)').matches) root.classList.add('crt');
+})(document.documentElement);
+</script>
+<script src="assets/lcars.js" defer></script>
+</head>
+<body>
+<div class="screen">
+  <header class="top">
+    <div class="block pulse-2" aria-hidden="true"></div>
+    <div class="elbow elbow-top" aria-hidden="true"></div>
+    <div class="rail rail-top" aria-hidden="true"><i class="pulse-1"></i><i class="pulse-2"></i><i class="pulse-3"></i></div>
+    <div class="title">
+      <!-- Swap in your real name here, in <title> and in the og:title above. -->
+      <h1>kirktobridge</h1>
+      <p id="status">Recreation deck</p>
+    </div>
+    <!-- Dates refresh from GitHub on load; these are the fallback. -->
+    <dl class="log">
+      <div><dt>OpenBlokus updated</dt><dd data-repo="open-blokus">2026.10.25</dd></div>
+      <div><dt>Scheddy updated</dt><dd data-repo="scheddy">2026.12.27</dd></div>
+      <div><dt>Liar’s Dice updated</dt><dd data-repo="liars_dice_python">2026.07.18</dd></div>
+    </dl>
+  </header>
+
+  <div class="deck">
+    <div class="elbow elbow-bottom" aria-hidden="true"></div>
+    <div class="rail rail-bottom" aria-hidden="true"><i class="pulse-3"></i><i class="pulse-1"></i><i class="pulse-2"></i></div>
+
+    <nav aria-label="Sections">
+      <a href="#openblokus" data-status="Recreation deck" style="--c:#f90">OpenBlokus</a>
+      <a href="#scheddy" data-status="Ship’s calendar" style="--c:#9cf">Scheddy</a>
+      <a href="#liars-dice" data-status="Red alert" style="--c:#d66">Liar’s Dice</a>
+      <a href="#personnel" data-status="Crew records" style="--c:#c9c">Personnel file</a>
+      <button type="button" id="crt" style="--c:#99c">CRT on</button>
+      <span class="filler pulse-1" aria-hidden="true"></span>
+    </nav>
+
+    <main>
+      <section id="openblokus" aria-labelledby="h-openblokus">
+        <img src="assets/openblokus-board.jpg" width="1000" height="1000" alt="An OpenBlokus board late in a four-colour game">
+        <div class="copy">
+          <h2 id="h-openblokus" style="color:#f90">OpenBlokus</h2>
+          <p>Territorial strategy simulation for up to four players. Play friends online, take on the bots, or try the daily puzzle.</p>
+          <p class="blue">Prime directive: your own pieces touch at the corners, never the edges.</p>
+          <a class="pill" href="https://github.com/kirktobridge/open-blokus">Access source</a>
+        </div>
+      </section>
+
+      <section id="scheddy" aria-labelledby="h-scheddy">
+        <figure>
+          <div class="month" role="img" aria-label="A month of days, each filled in blue by how much of it is free">
+            <span style="--free:0%">1</span>
+            <span style="--free:30%">2</span>
+            <span style="--free:0%">3</span>
+            <span style="--free:45%">4</span>
+            <span style="--free:100%" class="open">5</span>
+            <span style="--free:60%">6</span>
+            <span style="--free:70%">7</span>
+            <span style="--free:20%">8</span>
+            <span style="--free:0%">9</span>
+            <span style="--free:55%">10</span>
+            <span style="--free:0%">11</span>
+            <span style="--free:100%" class="open">12</span>
+            <span style="--free:100%" class="open">13</span>
+            <span style="--free:40%">14</span>
+            <span style="--free:0%">15</span>
+            <span style="--free:35%">16</span>
+            <span style="--free:35%">17</span>
+            <span style="--free:0%">18</span>
+            <span style="--free:50%">19</span>
+            <span style="--free:70%">20</span>
+            <span style="--free:100%" class="open">21</span>
+            <span style="--free:25%">22</span>
+            <span style="--free:0%">23</span>
+            <span style="--free:60%">24</span>
+            <span style="--free:30%">25</span>
+            <span style="--free:0%">26</span>
+            <span style="--free:100%" class="open">27</span>
+            <span style="--free:70%">28</span>
+          </div>
+          <figcaption>Simulated schedule. Blue is free time.</figcaption>
+        </figure>
+        <div class="copy">
+          <h2 id="h-scheddy" style="color:#9cf">Scheddy</h2>
+          <p>Scans your Google Calendar for open time and answers “when am I free?”</p>
+          <p class="violet">Also tracks date nights. Shore leave matters.</p>
+          <a class="pill" href="https://github.com/kirktobridge/scheddy">Access source</a>
+        </div>
+      </section>
+
+      <section id="liars-dice" class="wide" aria-labelledby="h-liars">
+        <h2 id="h-liars" class="alarm-title"><span class="sr">Liar’s Dice: </span>Pirates detected</h2>
+        <p>Liar’s Dice in your terminal, against computer pirates who work out the odds and then insult you. Incoming transmission:</p>
+        <blockquote>“Tis good ye’re here. Ye’ll scare away the rats, ye slack-jawed, plagued cuttlefish!”</blockquote>
+        <a class="pill" href="https://github.com/kirktobridge/liars_dice_python">Access source</a>
+      </section>
+
+      <section id="personnel" class="wide" aria-labelledby="h-personnel">
+        <h2 id="h-personnel" style="color:#c9c">Personnel file</h2>
+        <dl class="file">
+          <!-- Add these when ready:
+          <dt>Name</dt><dd>Your name</dd>
+          <dt>Day job</dt><dd>Your job title</dd>
+          <dt>Stationed at</dt><dd>Your city</dd>
+          -->
+          <dt>Call sign</dt><dd>kirktobridge</dd>
+          <dt>Off duty</dt><dd>Board games, calendars, pirates</dd>
+        </dl>
+        <p class="links">
+          <!-- <a class="pill" href="https://www.linkedin.com/in/YOUR-PROFILE">LinkedIn</a> -->
+          <a class="pill" href="https://github.com/kirktobridge">GitHub</a>
+        </p>
+      </section>
+    </main>
+  </div>
+  <footer>Fan-made, LCARS-inspired. Not affiliated with Star Trek or Paramount.</footer>
+</div>
+<div class="glass" aria-hidden="true"><i class="lines"></i><i class="roll"></i><i class="hum"></i><i class="shade"></i><i class="bezel"></i></div>
+</body>
+</html>
