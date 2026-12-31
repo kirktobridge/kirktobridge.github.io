@@ -88,6 +88,10 @@ blockquote { width: 100%; padding: 24px 32px; border-radius: 28px; background: #
 .month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
 .month span { height: clamp(62px, 9vw, 112px); padding: 4px 10px; border-radius: 14px; font-size: 20px; font-weight: 600; color: #fff; background: linear-gradient(to top, #9cf var(--free), #2b2b44 var(--free)); }
 .month .open { color: #000; text-shadow: none; }
+.loop { display: grid; gap: 8px; margin: 0; padding: 14px 14px 14px 0; border: solid #99c; border-width: 14px 30px 14px 0; border-radius: 0 60px 60px 0; list-style: none; counter-reset: step; }
+.loop li { counter-increment: step; display: flex; align-items: center; gap: 18px; min-height: 64px; padding-right: 14px; background: #2b2b44; color: #fff; line-height: 1.2; }
+.loop li::before { content: counter(step, decimal-leading-zero); align-self: stretch; flex: 0 0 64px; display: flex; align-items: flex-end; justify-content: flex-end; padding: 6px 10px; background: #9cf; color: #000; font-weight: 600; text-shadow: none; }
+.loop .you::before { background: #fc6; }
 figcaption { margin-top: 14px; font-size: 20px; color: #9cf; }
 .file { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 40px; font-size: clamp(24px, 2.6vw, 32px); }
 .file dt { color: #9cf; }
